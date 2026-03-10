@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>John Walsh — Economics & Finance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a2640;
+      --navy-mid: #243352;
+      --teal: #2ec4b6;
+      --teal-light: #3dddd0;
+      --gold: #e9c46a;
+      --off-white: #f4f1eb;
+      --warm-gray: #8a8279;
+      --dark: #111820;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(26,38,64,0.96);
+      backdrop-filter: blur(10px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--off-white); letter-spacing: 0.03em;
+    }
+    .nav-logo span { color: var(--teal); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      text-decoration: none; color: rgba(244,241,235,0.7);
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--teal); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 6rem 3rem 4rem;
+    }
+    .hero-bg-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(46,196,182,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(46,196,182,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 20s linear infinite;
+    }
+    @keyframes gridDrift { from { transform: translateY(0); } to { transform: translateY(60px); } }
+
+    .hero-accent {
+      position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(46,196,182,0.12) 0%, transparent 70%);
+    }
+    .hero-accent-2 {
+      position: absolute; bottom: -80px; left: 10%;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(233,196,106,0.08) 0%, transparent 70%);
+    }
+
+    .hero-content {
+      position: relative; max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 900; line-height: 0.95;
+      color: var(--off-white);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+    .hero-name em {
+      font-style: italic; color: var(--teal);
+      display: block;
+    }
+    .hero-tagline {
+      font-size: 1.15rem; font-weight: 300;
+      color: rgba(244,241,235,0.65); max-width: 520px;
+      line-height: 1.7; margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--teal); color: var(--navy);
+      padding: 0.85rem 2rem; border-radius: 2px;
+      font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em;
+      text-decoration: none; text-transform: uppercase;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,196,182,0.35); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1.5px solid rgba(244,241,235,0.3); color: var(--off-white);
+      padding: 0.85rem 2rem; border-radius: 2px;
+      font-weight: 500; font-size: 0.9rem; letter-spacing: 0.05em;
+      text-decoration: none; text-transform: uppercase;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--teal); background: rgba(46,196,182,0.08); }
+
+    .hero-stats {
+      position: absolute; bottom: 3rem; right: 0;
+      display: flex; gap: 2.5rem;
+      opacity: 0; animation: fadeUp 0.8s ease 1s forwards;
+    }
+    .stat-item { text-align: right; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem; font-weight: 500;
+      color: rgba(244,241,235,0.5); letter-spacing: 0.1em;
+      text-transform: uppercase; margin-top: 0.25rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 6rem 3rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; color: var(--navy);
+      line-height: 1.15; margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--off-white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+    .about-text p {
+      font-size: 1.05rem; line-height: 1.8;
+      color: #3a4558; margin-bottom: 1.2rem;
+    }
+    .about-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+    .sidebar-card {
+      background: white; border-left: 3px solid var(--teal);
+      padding: 1.25rem 1.5rem; border-radius: 0 4px 4px 0;
+      box-shadow: 0 2px 12px rgba(26,38,64,0.06);
+    }
+    .sidebar-card h4 {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--warm-gray); margin-bottom: 0.4rem;
+    }
+    .sidebar-card p { font-size: 0.95rem; color: var(--navy); font-weight: 500; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: white; }
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+    .exp-item {
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 2.5rem; padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(26,38,64,0.08);
+      position: relative;
+    }
+    .exp-item::before {
+      content: '';
+      position: absolute; left: 200px; top: 0; bottom: 0; width: 1px;
+      background: linear-gradient(to bottom, var(--teal), transparent);
+      transform: translateX(-1.25rem);
+    }
+    .exp-meta { padding-top: 0.2rem; }
+    .exp-date {
+      font-size: 0.78rem; font-weight: 700; color: var(--teal);
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    .exp-company {
+      font-size: 0.85rem; color: var(--warm-gray); font-weight: 400;
+    }
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .exp-org {
+      font-size: 0.95rem; color: var(--teal); font-weight: 600; margin-bottom: 1rem;
+    }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .exp-bullets li {
+      font-size: 0.95rem; color: #3a4558; line-height: 1.6;
+      padding-left: 1.2rem; position: relative;
+    }
+    .exp-bullets li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--teal); font-weight: 700;
+    }
+    .highlight-stat {
+      display: inline-block;
+      background: rgba(46,196,182,0.1); color: var(--navy);
+      font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 2px;
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--navy); }
+    #education .section-title { color: var(--off-white); }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .edu-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(46,196,182,0.2);
+      border-top: 3px solid var(--teal);
+      padding: 2rem; border-radius: 0 0 4px 4px;
+      transition: background 0.2s;
+    }
+    .edu-card:hover { background: rgba(46,196,182,0.06); }
+    .edu-degree {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
+    }
+    .edu-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--off-white);
+      margin-bottom: 0.3rem;
+    }
+    .edu-dates {
+      font-size: 0.85rem; color: rgba(244,241,235,0.45); margin-bottom: 1.25rem;
+    }
+    .edu-courses {
+      font-size: 0.88rem; color: rgba(244,241,235,0.65);
+      line-height: 1.7;
+    }
+    .edu-honor {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      margin-top: 1rem;
+      background: rgba(233,196,106,0.12); border: 1px solid rgba(233,196,106,0.3);
+      color: var(--gold); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.08em; padding: 0.3rem 0.75rem; border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--off-white); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .skill-group {
+      background: white; padding: 1.75rem;
+      border-radius: 4px; box-shadow: 0 2px 16px rgba(26,38,64,0.06);
+    }
+    .skill-group h3 {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      background: var(--off-white); color: var(--navy);
+      font-size: 0.83rem; font-weight: 500;
+      padding: 0.35rem 0.8rem; border-radius: 2px;
+      border: 1px solid rgba(26,38,64,0.1);
+    }
+
+    /* ── PROJECTS / AWARDS ── */
+    #projects { background: white; }
+    .project-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .project-card {
+      border: 1px solid rgba(26,38,64,0.1);
+      padding: 2rem; border-radius: 4px;
+      position: relative; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,38,64,0.1); }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+    }
+    .project-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(46,196,182,0.12); display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1.2rem;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 0.6rem;
+    }
+    .project-desc { font-size: 0.92rem; color: #3a4558; line-height: 1.7; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--dark);
+      text-align: center;
+    }
+    #contact .section-title { color: var(--off-white); }
+    .contact-sub {
+      font-size: 1.05rem; color: rgba(244,241,235,0.55);
+      max-width: 500px; margin: 0 auto 3rem; line-height: 1.7;
+    }
+    .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--off-white); text-decoration: none;
+      padding: 0.9rem 1.75rem; border-radius: 2px;
+      font-size: 0.88rem; font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-link:hover { border-color: var(--teal); background: rgba(46,196,182,0.08); color: var(--teal); }
+    .contact-link svg { width: 16px; height: 16px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 1.5rem 3rem; text-align: center;
+    }
+    footer p { font-size: 0.78rem; color: rgba(244,241,235,0.25); }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid, .edu-grid, .project-cards, .skills-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .exp-item::before { display: none; }
+      .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
+      #hero { padding: 8rem 1.5rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">John <span>Walsh</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-accent"></div>
+    <div class="hero-accent-2"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Economics · Finance · Compliance</p>
+      <h1 class="hero-name">John<em>Walsh</em></h1>
+      <p class="hero-tagline">
+        Economics student and compliance analyst with hands-on experience overseeing $10B+ AUM — bridging regulatory rigor with analytical insight.
+      </p>
+      <div class="hero-ctas">
+        <a href="#experience" class="btn-primary">View Experience</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">$10B+</div>
+          <div class="stat-label">AUM Overseen</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">$50M+</div>
+          <div class="stat-label">Discrepancies Found</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2×</div>
+          <div class="stat-label">Dean's List</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <p class="section-label reveal">About Me</p>
+      <h2 class="section-title reveal">Analytical Thinker.<br>Compliance-Driven.</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a B.A. Economics student at Rutgers University with a Business Administration minor, currently working part-time as a Compliance Analyst at Gladstone Wealth Group in Bedminster, NJ.
+          </p>
+          <p>
+            My background spans financial compliance, econometric analysis, and economic policy research. I thrive at the intersection of data and regulation — ensuring financial accuracy while contributing meaningful analytical work to leadership.
+          </p>
+          <p>
+            Outside the office, I serve as fund allocator for Zeta Psi Fraternity, am a member of the Rutgers Economics Society, and have delivered 400-level lectures on government economic policy including EV subsidies.
+          </p>
+        </div>
+        <div class="about-sidebar reveal">
+          <div class="sidebar-card">
+            <h4>Location</h4>
+            <p>Chatham, NJ 07928</p>
+          </div>
+          <div class="sidebar-card">
+            <h4>Current Role</h4>
+            <p>Compliance Analyst — Gladstone Wealth Group</p>
+          </div>
+          <div class="sidebar-card">
+            <h4>Expected Graduation</h4>
+            <p>May 2026 · Rutgers University</p>
+          </div>
+          <div class="sidebar-card">
+            <h4>LinkedIn</h4>
+            <p><a href="https://linkedin.com/in/john-walsh4/" target="_blank" style="color:var(--teal);text-decoration:none;">linkedin.com/in/john-walsh4</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-inner">
+      <p class="section-label reveal">Work Experience</p>
+      <h2 class="section-title reveal">Professional History</h2>
+      <div class="exp-list">
+
+        <div class="exp-item reveal">
+          <div class="exp-meta">
+            <div class="exp-date">Sep 2025 – Present</div>
+            <div class="exp-company">Hybrid · Bedminster, NJ</div>
+          </div>
+          <div>
+            <div class="exp-role">Compliance Analyst</div>
+            <div class="exp-org">Gladstone Wealth Group</div>
+            <ul class="exp-bullets">
+              <li>Conducted daily calls with external vendors to coordinate compliance processes, resolve data discrepancies, and ensure adherence to regulatory standards.</li>
+              <li>Performed daily monitoring of annual reviews, compliance alerts, and exception reports to identify and escalate potential regulatory risks.</li>
+              <li>Reviewed and cleared marketing and advertising materials to ensure compliance with <span class="highlight-stat">SEC, FINRA</span>, and firm policies.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item reveal">
+          <div class="exp-meta">
+            <div class="exp-date">May – Aug 2025</div>
+            <div class="exp-company">Bedminster, NJ</div>
+          </div>
+          <div>
+            <div class="exp-role">Financial Compliance Intern</div>
+            <div class="exp-org">Gladstone Wealth Group</div>
+            <ul class="exp-bullets">
+              <li>Monitored and managed thousands of investment accounts totaling <span class="highlight-stat">$10B+ AUM</span> across multiple data platforms to ensure financial accuracy and regulatory compliance.</li>
+              <li>Independently created and delivered analytical reports, including one identifying over <span class="highlight-stat">$50M in misallocated funds</span>, utilized by the President to inform corrective action.</li>
+              <li>Collaborated with Operations and Compliance teams to audit hundreds of financial advisors across multiple divisions and states.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-inner">
+      <p class="section-label reveal" style="color:var(--teal)">Education</p>
+      <h2 class="section-title reveal">Academic Background</h2>
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <div class="edu-degree">B.A. Economics · Business Administration Minor</div>
+          <div class="edu-school">Rutgers University</div>
+          <div class="edu-dates">Jan 2024 – May 2026 · New Brunswick, NJ</div>
+          <div class="edu-courses">
+            Intermediate Micro & Macro Economics, Econometrics, Money Banking Finance, International Economics, Statistics for Business, Financial Accounting, Supply Chain Management, Finance, Management, Marketing, Labor Studies
+          </div>
+          <div class="edu-honor">🏅 Dean's List 2025</div>
+        </div>
+        <div class="edu-card reveal">
+          <div class="edu-degree">B.A. Economics · Business Minor</div>
+          <div class="edu-school">Indiana University</div>
+          <div class="edu-dates">Aug 2022 – Dec 2023 · Bloomington, IN</div>
+          <div class="edu-courses">
+            Business Analytics, Accounting, Introductory Economics, Business Presentations. Elected Governor on the Collins Board of Governors; member of Economics Club and Astronomy Club.
+          </div>
+          <div class="edu-honor">🏅 Executive Dean's List 2023</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-inner">
+      <p class="section-label reveal">Skills & Tools</p>
+      <h2 class="section-title reveal">What I Work With</h2>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Financial & Compliance</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">SEC Regulations</span>
+            <span class="skill-tag">FINRA</span>
+            <span class="skill-tag">AUM Monitoring</span>
+            <span class="skill-tag">Risk Assessment</span>
+            <span class="skill-tag">Exception Reports</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Analytics & Software</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Microsoft Excel</span>
+            <span class="skill-tag">PowerPoint</span>
+            <span class="skill-tag">Word</span>
+            <span class="skill-tag">Stata</span>
+            <span class="skill-tag">Econometrics</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Design & Other</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">AutoCAD</span>
+            <span class="skill-tag">Revit</span>
+            <span class="skill-tag">Data Analysis</span>
+            <span class="skill-tag">Fund Allocation</span>
+            <span class="skill-tag">Public Speaking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS & AWARDS -->
+  <section id="projects">
+    <div class="section-inner">
+      <p class="section-label reveal">Projects & Awards</p>
+      <h2 class="section-title reveal">Notable Work</h2>
+      <div class="project-cards">
+        <div class="project-card reveal">
+          <div class="project-icon">⚡</div>
+          <div class="project-title">EV Subsidy Economic Analysis</div>
+          <p class="project-desc">
+            Delivered a 400-level lecture analyzing the federal government's Electric Vehicle subsidy policy and its macroeconomic effects on the EV sector — examining market distortions, industry growth, and long-term fiscal impact.
+          </p>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-icon">📊</div>
+          <div class="project-title">$50M Misallocation Report</div>
+          <p class="project-desc">
+            Independently created and presented an analytical report to the President of Gladstone Wealth Group identifying over $50M in misallocated client funds, directly informing corrective action across multiple investment accounts.
+          </p>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-icon">🏛️</div>
+          <div class="project-title">Collins Board of Governors</div>
+          <p class="project-desc">
+            Elected Governor at Indiana University's Collins Board — gaining firsthand experience in student government operations, fund management, and institutional decision-making.
+          </p>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-icon">🎓</div>
+          <div class="project-title">Academic Honors</div>
+          <p class="project-desc">
+            College Board AP Scholar Award (2022) · Executive Dean's List at Indiana University (2023) · Dean's List at Rutgers University (2025). Consistent academic distinction across two universities.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label reveal" style="color:var(--teal)">Contact</p>
+      <h2 class="section-title reveal">Let's Connect</h2>
+      <p class="contact-sub reveal">Open to internships, full-time opportunities, and conversations about economics, finance, and compliance.</p>
+      <div class="contact-links reveal">
+        <a href="mailto:walshjohn448@yahoo.com" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          walshjohn448@yahoo.com
+        </a>
+        <a href="tel:2014219731" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.09 2.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          201-421-9731
+        </a>
+        <a href="https://linkedin.com/in/john-walsh4/" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 John Walsh · Chatham, NJ · Built with care</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
